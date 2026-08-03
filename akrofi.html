@@ -1,0 +1,2037 @@
+<!--
+╔══════════════════════════════════════════════════════════════╗
+║  AKROFY - Premium Waitlist Landing Page                    ║
+║  Built with pure HTML & CSS - No JavaScript               ║
+║  Ghanaian-inspired modern SaaS design                     ║
+║  Mobile-first | Fully Responsive | Accessible             ║
+╚══════════════════════════════════════════════════════════════╝
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta tags: Character encoding and responsive viewport settings -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Akrofy - The modern digital platform empowering Ghanaian businesses. Join our waitlist for early access.">
+    <title>Akrofy | Modern Digital Platform for Ghana</title>
+
+    <!--
+    Google Fonts: Inter
+    We load the Inter font family in multiple weights (300, 400, 500, 600, 700, 800)
+    to create typographic hierarchy throughout the page.
+    The 'display=swap' ensures text is visible immediately while the font loads.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================================
+           CSS CUSTOM PROPERTIES (VARIABLES)
+           These are like reusable design tokens. By defining them here
+           in :root, we can use them anywhere in our stylesheet.
+           If we ever need to change a color, we only change it once!
+           ============================================================ */
+        :root {
+            /* Brand Colors */
+            --color-primary: #FF7A00;
+            --color-primary-dark: #E06B00;
+            --color-primary-light: #FF9A3D;
+            --color-primary-bg: #FFF3E8;
+            --color-white: #FFFFFF;
+            --color-accent: #F8F9FA;
+            --color-text: #222222;
+            --color-text-light: #555555;
+            --color-text-muted: #888888;
+            --color-border: #E8E8E8;
+            --color-border-light: #F0F0F0;
+
+            /* Shadows - Layered for depth */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.10);
+            --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.12);
+            --shadow-orange: 0 8px 32px rgba(255, 122, 0, 0.25);
+
+            /* Border Radius - Consistent rounded corners */
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --radius-full: 50%;
+
+            /* Spacing - Consistent rhythm */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+            --space-2xl: 4rem;
+            --space-3xl: 6rem;
+
+            /* Container */
+            --max-width: 1200px;
+
+            /* Transitions - Smooth and consistent */
+            --transition-fast: 0.2s ease;
+            --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* ============================================================
+           RESET & BASE STYLES
+           We remove default browser styling and set up our
+           typography foundation. box-sizing: border-box makes
+           padding and borders part of an element's total width.
+           ============================================================ */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Smooth scrolling for anchor links - this is pure CSS, no JS needed! */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+            /* Accounts for the sticky nav height */;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--color-white);
+            color: var(--color-text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            /* Makes text look crisper on macOS */
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            /* Prevent horizontal scroll from floating elements */;
+        }
+
+        /* Typography defaults */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            line-height: 1.2;
+            font-weight: 700;
+            color: var(--color-text);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color var(--transition-fast);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ============================================================
+           UTILITY CLASSES
+           Reusable helper classes for spacing and layout
+           ============================================================ */
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        /* Screen reader only - hides text visually but keeps it accessible */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* ============================================================
+           KEYFRAME ANIMATIONS
+           These define the animation sequences we'll use throughout
+           the page. Each @keyframes block describes how an element
+           changes over time (from 0% to 100%).
+           ============================================================ */
+
+        /* Fade In - Element gracefully appears */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* Slide Up + Fade - Element rises into view */
+        @keyframes slideUpFade {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Slide Down + Fade - Used for the sticky nav */
+        @keyframes slideDownFade {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Float - Gentle bobbing motion for decorative elements */
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-18px);
+            }
+        }
+
+        /* Float Slow - Same as float but with a longer duration */
+        @keyframes floatSlow {
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-12px) rotate(3deg);
+            }
+        }
+
+        /* Float with rotation - For diamond shapes */
+        @keyframes floatRotate {
+            0%,
+            100% {
+                transform: translateY(0px) rotate(45deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(48deg);
+            }
+        }
+
+        /* Pulse - Subtle breathing effect for CTAs */
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+                box-shadow: 0 8px 32px rgba(255, 122, 0, 0.25);
+            }
+            50% {
+                transform: scale(1.04);
+                box-shadow: 0 12px 40px rgba(255, 122, 0, 0.40);
+            }
+        }
+
+        /* Gradient Shift - Animated background gradient for visual interest */
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Scale In - For card appearances */
+        @keyframes scaleIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.92);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Shimmer - Subtle shine effect */
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        /* ============================================================
+           STICKY NAVIGATION
+           Uses position: sticky to stay at the top when scrolling.
+           Glass morphism effect with backdrop-filter for a premium feel.
+           ============================================================ */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            /* Creates the frosted glass effect */
+            -webkit-backdrop-filter: blur(20px);
+            /* Safari support */
+            border-bottom: 1px solid var(--color-border-light);
+            padding: 0.85rem 0;
+            animation: slideDownFade 0.5s ease forwards;
+            transition: box-shadow var(--transition-smooth);
+        }
+
+        /* When the nav is at the top, it has a subtle shadow */
+        .nav:hover {
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-lg);
+        }
+
+        /* Logo styling */
+        .nav__logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--color-text);
+            letter-spacing: -0.5px;
+            flex-shrink: 0;
+            /* Prevents logo from shrinking */;
+        }
+
+        /* Logo icon - a small orange diamond reference to kente geometry */
+        .nav__logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--color-primary);
+            border-radius: var(--radius-sm);
+            transform: rotate(45deg);
+            display: inline-block;
+            transition: transform var(--transition-bounce);
+        }
+
+        .nav__logo:hover .nav__logo-icon {
+            transform: rotate(135deg);
+            /* Fun hover rotation */;
+        }
+
+        /* Navigation links - hidden on mobile, shown on desktop */
+        .nav__links {
+            display: none;
+            /* Hidden by default (mobile-first) */
+            list-style: none;
+            gap: var(--space-lg);
+            align-items: center;
+        }
+
+        .nav__links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+            transition: color var(--transition-fast);
+            position: relative;
+        }
+
+        /* Subtle underline on hover using a pseudo-element */
+        .nav__links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-primary);
+            border-radius: 2px;
+            transition: width var(--transition-smooth);
+        }
+
+        .nav__links a:hover {
+            color: var(--color-primary);
+        }
+        .nav__links a:hover::after {
+            width: 100%;
+        }
+
+        /* CTA button in the nav */
+        .nav__cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: 0.65rem 1.3rem;
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            transition: all var(--transition-bounce);
+            box-shadow: var(--shadow-orange);
+            flex-shrink: 0;
+        }
+
+        .nav__cta:hover {
+            background: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 36px rgba(255, 122, 0, 0.35);
+        }
+        .nav__cta:active {
+            transform: translateY(0);
+            box-shadow: var(--shadow-orange);
+        }
+
+        /* Focus styles for accessibility - visible outline for keyboard users */
+        .nav__cta:focus-visible,
+        .nav__links a:focus-visible {
+            outline: 3px solid var(--color-primary);
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
+
+        /* ============================================================
+           HERO SECTION (100vh)
+           The first thing visitors see. Full viewport height with
+           floating decorative shapes, bold typography, and a
+           waitlist form. Ghanaian-inspired diamond shapes float
+           around to reference kente cloth geometry.
+           ============================================================ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg,
+                    #FFFFFF 0%,
+                    #FFF8F2 40%,
+                    #FFF3E8 100%);
+            /* Warm gradient background */;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            /* Above floating shapes */
+            text-align: center;
+            padding-top: var(--space-3xl);
+            padding-bottom: var(--space-3xl);
+        }
+
+        /* Badge / pill above the heading */
+        .hero__badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            padding: 0.5rem 1.1rem;
+            border-radius: 50px;
+            /* Pill shape */
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--color-text-light);
+            margin-bottom: var(--space-lg);
+            animation: slideUpFade 0.7s ease forwards;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Small pulsing dot to indicate "live" or "new" */
+        .hero__badge-dot {
+            width: 8px;
+            height: 8px;
+            background: #22C55E;
+            /* Green dot */
+            border-radius: var(--radius-full);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Main heading */
+        .hero__title {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            /* Responsive font size! clamp() is amazing */
+            font-weight: 900;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: var(--space-md);
+            animation: slideUpFade 0.7s ease 0.1s forwards;
+            opacity: 0;
+            /* Start invisible, animation makes it visible */
+            animation-fill-mode: forwards;
+            color: var(--color-text);
+        }
+
+        /* Orange highlight within the heading */
+        .hero__title-highlight {
+            color: var(--color-primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Subtle underline decoration */
+        .hero__title-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 122, 0, 0.2);
+            border-radius: 3px;
+            z-index: -1;
+        }
+
+        /* Subheading / description */
+        .hero__subtitle {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--color-text-light);
+            max-width: 600px;
+            margin: 0 auto var(--space-xl);
+            font-weight: 400;
+            line-height: 1.7;
+            animation: slideUpFade 0.7s ease 0.2s forwards;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        /* Waitlist form */
+        .hero__form {
+            display: flex;
+            flex-direction: column;
+            /* Stacks on mobile */
+            gap: var(--space-sm);
+            max-width: 480px;
+            margin: 0 auto var(--space-lg);
+            animation: slideUpFade 0.7s ease 0.3s forwards;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        /* Email input field */
+        .hero__input {
+            flex: 1;
+            padding: 1rem 1.4rem;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            background: var(--color-white);
+            color: var(--color-text);
+            transition: all var(--transition-smooth);
+            min-width: 0;
+            /* Allows input to shrink on small screens */;
+        }
+
+        .hero__input::placeholder {
+            color: var(--color-text-muted);
+        }
+        .hero__input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 4px rgba(255, 122, 0, 0.1);
+        }
+
+        /* Submit button */
+        .hero__button {
+            padding: 1rem 2rem;
+            background: var(--color-primary);
+            color: var(--color-white);
+            border: none;
+            border-radius: var(--radius-lg);
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all var(--transition-bounce);
+            box-shadow: var(--shadow-orange);
+            white-space: nowrap;
+        }
+
+        .hero__button:hover {
+            background: var(--color-primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 40px rgba(255, 122, 0, 0.40);
+        }
+        .hero__button:active {
+            transform: translateY(0);
+        }
+        .hero__button:focus-visible {
+            outline: 3px solid var(--color-primary-dark);
+            outline-offset: 3px;
+        }
+
+        /* Small privacy note under the form */
+        .hero__privacy-note {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            animation: fadeIn 0.7s ease 0.4s forwards;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        /* ============================================================
+           FLOATING DECORATIVE SHAPES
+           These are purely visual elements that float around the hero
+           section. They're inspired by kente cloth diamond patterns
+           and add depth without any JavaScript.
+           ============================================================ */
+        .floating-shape {
+            position: absolute;
+            border-radius: var(--radius-sm);
+            opacity: 0.06;
+            pointer-events: none;
+            /* Shapes don't interfere with clicking */;
+        }
+
+        /* Diamond shapes - rotated squares (kente-inspired) */
+        .floating-shape--diamond {
+            border-radius: 6px;
+            background: var(--color-primary);
+            transform: rotate(45deg);
+            animation: floatRotate 7s ease-in-out infinite;
+        }
+
+        /* Circle shapes */
+        .floating-shape--circle {
+            border-radius: var(--radius-full);
+            background: var(--color-primary);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Position and size each shape individually */
+        .floating-shape--1 {
+            width: 80px;
+            height: 80px;
+            top: 12%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        .floating-shape--2 {
+            width: 55px;
+            height: 55px;
+            top: 20%;
+            right: 8%;
+            animation-delay: 1.5s;
+        }
+        .floating-shape--3 {
+            width: 100px;
+            height: 100px;
+            bottom: 15%;
+            left: 10%;
+            animation-delay: 0.8s;
+        }
+        .floating-shape--4 {
+            width: 65px;
+            height: 65px;
+            bottom: 25%;
+            right: 12%;
+            animation-delay: 2.2s;
+        }
+        .floating-shape--5 {
+            width: 40px;
+            height: 40px;
+            top: 40%;
+            left: 50%;
+            animation-delay: 3s;
+            opacity: 0.04;
+        }
+        .floating-shape--6 {
+            width: 90px;
+            height: 90px;
+            top: 55%;
+            right: 20%;
+            animation-delay: 1s;
+            opacity: 0.05;
+        }
+
+        /* ============================================================
+           SECTION HEADERS (Reusable)
+           Consistent styling for section titles and subtitles
+           ============================================================ */
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-3xl);
+        }
+
+        .section-header__label {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: var(--space-sm);
+        }
+
+        .section-header__title {
+            font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: var(--space-sm);
+        }
+
+        .section-header__subtitle {
+            font-size: 1.05rem;
+            color: var(--color-text-light);
+            max-width: 550px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ============================================================
+           TRUSTED BY / SOCIAL PROOF SECTION
+           Shows that reputable Ghanaian companies trust Akrofy.
+           Uses a horizontal scroll-friendly layout on mobile.
+           ============================================================ */
+        .trusted {
+            padding: var(--space-2xl) 0;
+            background: var(--color-white);
+            border-top: 1px solid var(--color-border-light);
+            border-bottom: 1px solid var(--color-border-light);
+        }
+
+        .trusted__label {
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: var(--space-lg);
+        }
+
+        /* Flexbox row of logos - wraps on small screens */
+        .trusted__logos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: var(--space-lg) var(--space-xl);
+        }
+
+        /* Each "logo" is a styled text element */
+        .trusted__logo {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #999;
+            letter-spacing: -0.3px;
+            transition: color var(--transition-fast);
+            cursor: default;
+            white-space: nowrap;
+        }
+
+        .trusted__logo:hover {
+            color: var(--color-primary);
+        }
+
+        /* Different logo styles to simulate brand variety */
+        .trusted__logo--bold {
+            font-weight: 800;
+            color: #777;
+        }
+        .trusted__logo--accent {
+            color: #B0B0B0;
+            font-weight: 600;
+            font-style: italic;
+        }
+        .trusted__logo--dark {
+            color: #555;
+            font-weight: 700;
+        }
+
+        /* ============================================================
+           FEATURES SECTION
+           CSS Grid layout: 1 column on mobile, 3 columns on desktop.
+           Each card has a hover animation that lifts it up.
+           ============================================================ */
+        .features {
+            padding: var(--space-3xl) 0;
+            background: var(--color-accent);
+        }
+
+        /* Grid container */
+        .features__grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            /* Single column on mobile */
+            gap: var(--space-lg);
+        }
+
+        /* Feature card */
+        .feature-card {
+            background: var(--color-white);
+            padding: var(--space-xl) var(--space-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-smooth);
+            text-align: center;
+            /* Centered on mobile */;
+        }
+
+        /* Card hover effect - lift and deepen shadow */
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        /* Feature icon container */
+        .feature-card__icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            background: var(--color-primary-bg);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-md);
+            font-size: 1.5rem;
+            transition: all var(--transition-smooth);
+        }
+
+        .feature-card:hover .feature-card__icon {
+            background: var(--color-primary);
+            transform: scale(1.1);
+            /* Subtle grow on hover */;
+        }
+
+        .feature-card__title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: var(--space-xs);
+        }
+
+        .feature-card__description {
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+            line-height: 1.6;
+        }
+
+        /* ============================================================
+           HOW IT WORKS SECTION
+           Step-by-step process with numbered indicators.
+           Uses CSS counters and decorative connecting lines.
+           ============================================================ */
+        .how-it-works {
+            padding: var(--space-3xl) 0;
+            background: var(--color-white);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: 1fr;
+            /* Single column on mobile */
+            gap: var(--space-xl);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Individual step */
+        .step {
+            display: flex;
+            gap: var(--space-md);
+            align-items: flex-start;
+            position: relative;
+            animation: slideUpFade 0.6s ease forwards;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        /* Staggered animation delays */
+        .step:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+        .step:nth-child(2) {
+            animation-delay: 0.25s;
+        }
+        .step:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        /* Numbered circle */
+        .step__number {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            background: var(--color-primary);
+            color: var(--color-white);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-orange);
+        }
+
+        .step__content h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .step__content p {
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+            line-height: 1.6;
+        }
+
+        /* ============================================================
+           BENEFITS SECTION
+           Alternating layout with visual benefit indicators.
+           Uses a grid that adapts from 1 to 2 columns.
+           ============================================================ */
+        .benefits {
+            padding: var(--space-3xl) 0;
+            background: var(--color-accent);
+        }
+
+        .benefits__grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            /* Single column on mobile */
+            gap: var(--space-lg);
+        }
+
+        /* Benefit card */
+        .benefit-card {
+            background: var(--color-white);
+            padding: var(--space-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            gap: var(--space-md);
+            align-items: flex-start;
+            transition: all var(--transition-smooth);
+        }
+
+        .benefit-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateX(4px);
+            /* Subtle slide on hover */;
+        }
+
+        /* Benefit icon - checkmark style */
+        .benefit-card__check {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            background: #FFF3E8;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: var(--color-primary);
+            font-weight: 700;
+            transition: all var(--transition-smooth);
+        }
+
+        .benefit-card:hover .benefit-card__check {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .benefit-card__text h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        .benefit-card__text p {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            line-height: 1.5;
+        }
+
+        /* ============================================================
+           TESTIMONIALS SECTION
+           Cards with quotes from early users. Grid layout that
+           adapts from 1 to 3 columns.
+           ============================================================ */
+        .testimonials {
+            padding: var(--space-3xl) 0;
+            background: var(--color-white);
+        }
+
+        .testimonials__grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            /* Single column on mobile */
+            gap: var(--space-lg);
+        }
+
+        /* Testimonial card */
+        .testimonial-card {
+            background: var(--color-accent);
+            padding: var(--space-xl);
+            border-radius: var(--radius-lg);
+            transition: all var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Large decorative quote mark in the background */
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 6rem;
+            font-weight: 900;
+            color: rgba(255, 122, 0, 0.06);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .testimonial-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+
+        .testimonial-card__quote {
+            font-size: 0.95rem;
+            color: var(--color-text);
+            line-height: 1.7;
+            margin-bottom: var(--space-md);
+            position: relative;
+            z-index: 1;
+            font-style: italic;
+        }
+
+        /* Author info */
+        .testimonial-card__author {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        /* Avatar placeholder - colored circle with initials */
+        .testimonial-card__avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-full);
+            background: linear-gradient(135deg, var(--color-primary), #FFB366);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .testimonial-card__avatar--2 {
+            background: linear-gradient(135deg, #E06B00, #FF9A3D);
+        }
+        .testimonial-card__avatar--3 {
+            background: linear-gradient(135deg, #FF7A00, #FFAA55);
+        }
+
+        .testimonial-card__name {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        .testimonial-card__role {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+        }
+
+        /* ============================================================
+           FAQ SECTION
+           Uses native HTML <details> and <summary> elements.
+           No JavaScript needed! The browser handles the toggle.
+           We style the open state with CSS using details[open].
+           ============================================================ */
+        .faq {
+            padding: var(--space-3xl) 0;
+            background: var(--color-accent);
+        }
+
+        .faq__list {
+            max-width: 700px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        /* Each FAQ item */
+        .faq__item {
+            background: var(--color-white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow var(--transition-smooth);
+            overflow: hidden;
+        }
+
+        .faq__item:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        /* The summary is the clickable question */
+        .faq__summary {
+            padding: var(--space-md) var(--space-lg);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            list-style: none;
+            /* Hides default triangle in some browsers */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--space-md);
+            user-select: none;
+            transition: color var(--transition-fast);
+        }
+
+        /* Hide default disclosure triangle in WebKit browsers */
+        .faq__summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq__summary:hover {
+            color: var(--color-primary);
+        }
+
+        /* Custom arrow indicator using CSS */
+        .faq__arrow {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform var(--transition-smooth);
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+        }
+
+        /* When the FAQ item is open, rotate the arrow */
+        details[open] .faq__arrow {
+            transform: rotate(180deg);
+            color: var(--color-primary);
+        }
+
+        /* The answer content */
+        .faq__content {
+            padding: 0 var(--space-lg) var(--space-md);
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+            line-height: 1.6;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Focus styles for accessibility */
+        .faq__summary:focus-visible {
+            outline: 3px solid var(--color-primary);
+            outline-offset: -3px;
+            border-radius: var(--radius-md);
+        }
+
+        /* ============================================================
+           FINAL CTA SECTION
+           Bold call-to-action with animated gradient background.
+           ============================================================ */
+        .cta-final {
+            padding: var(--space-3xl) 0;
+            background: linear-gradient(135deg, #FF7A00, #FF9A3D, #FF7A00);
+            background-size: 200% 200%;
+            animation: gradientShift 8s ease infinite;
+            /* Animated gradient! */
+            text-align: center;
+            color: var(--color-white);
+        }
+
+        .cta-final__title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: var(--space-sm);
+            color: var(--color-white);
+            letter-spacing: -0.5px;
+        }
+
+        .cta-final__subtitle {
+            font-size: 1.05rem;
+            opacity: 0.9;
+            margin-bottom: var(--space-xl);
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Form in the CTA section */
+        .cta-final__form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        .cta-final__input {
+            padding: 1rem 1.4rem;
+            border: 2px solid transparent;
+            border-radius: var(--radius-lg);
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--color-text);
+            transition: all var(--transition-smooth);
+        }
+
+        .cta-final__input::placeholder {
+            color: #999;
+        }
+        .cta-final__input:focus {
+            outline: none;
+            border-color: var(--color-white);
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3);
+            background: #fff;
+        }
+
+        /* White button on orange background */
+        .cta-final__button {
+            padding: 1rem 2rem;
+            background: var(--color-white);
+            color: var(--color-primary);
+            border: none;
+            border-radius: var(--radius-lg);
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all var(--transition-bounce);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .cta-final__button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+            background: #FFFBF5;
+        }
+        .cta-final__button:active {
+            transform: translateY(0);
+        }
+        .cta-final__button:focus-visible {
+            outline: 3px solid var(--color-white);
+            outline-offset: 3px;
+        }
+
+        /* ============================================================
+           FOOTER
+           Multi-section footer with links and copyright.
+           ============================================================ */
+        .footer {
+            background: #1A1A1A;
+            /* Dark background for contrast */
+            color: #BBB;
+            padding: var(--space-3xl) 0 var(--space-lg);
+        }
+
+        .footer__grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            /* Single column on mobile */
+            gap: var(--space-xl);
+            margin-bottom: var(--space-xl);
+        }
+
+        .footer__brand {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--color-white);
+            margin-bottom: var(--space-xs);
+        }
+
+        .footer__description {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #999;
+            max-width: 300px;
+        }
+
+        .footer__column h4 {
+            color: var(--color-white);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer__column ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer__column a {
+            color: #999;
+            font-size: 0.9rem;
+            transition: color var(--transition-fast);
+        }
+        .footer__column a:hover {
+            color: var(--color-primary-light);
+        }
+
+        /* Copyright bar */
+        .footer__bottom {
+            border-top: 1px solid #333;
+            padding-top: var(--space-md);
+            text-align: center;
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        .footer__bottom span {
+            color: var(--color-primary);
+        }
+
+        /* ============================================================
+           RESPONSIVE DESIGN - MEDIA QUERIES
+           Mobile-first means our base styles are for mobile.
+           These media queries enhance the layout for larger screens.
+           ============================================================ */
+
+        /* Tablet and up (768px+) */
+        @media (min-width: 768px) {
+
+            /* Show nav links on larger screens */
+            .nav__links {
+                display: flex;
+            }
+
+            /* Hero form goes side-by-side */
+            .hero__form {
+                flex-direction: row;
+            }
+            .hero__input {
+                flex: 1;
+            }
+
+            /* Features grid: 2 columns */
+            .features__grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* Benefits grid: 2 columns */
+            .benefits__grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* Testimonials grid: 2 columns */
+            .testimonials__grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* CTA form side-by-side */
+            .cta-final__form {
+                flex-direction: row;
+            }
+            .cta-final__input {
+                flex: 1;
+            }
+
+            /* Footer grid: 2 columns */
+            .footer__grid {
+                grid-template-columns: 2fr 1fr 1fr;
+            }
+        }
+
+        /* Desktop (1024px+) */
+        @media (min-width: 1024px) {
+
+            /* Features grid: 3 columns */
+            .features__grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            /* Testimonials grid: 3 columns */
+            .testimonials__grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            /* Steps get more padding */
+            .steps {
+                gap: var(--space-2xl);
+            }
+
+            /* Feature cards left-aligned on desktop */
+            .feature-card {
+                text-align: left;
+            }
+        }
+
+        /* Large desktop (1200px+) */
+        @media (min-width: 1200px) {
+            .hero__title {
+                font-size: 3.8rem;
+            }
+        }
+
+        /* ============================================================
+           REDUCED MOTION PREFERENCE
+           Respects users who prefer less animation (accessibility)
+           ============================================================ */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            html {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    STICKY NAVIGATION
+    Uses position: sticky to remain visible at the top of the
+    viewport as the user scrolls. Glass morphism effect via
+    backdrop-filter creates a frosted glass appearance.
+    ============================================================ -->
+    <header class="nav" role="banner" aria-label="Main navigation">
+        <div class="container">
+            <!-- Logo: Links to the top of the page -->
+            <a href="#" class="nav__logo" aria-label="Akrofy Home">
+                <span class="nav__logo-icon"></span>
+                Akrofy
+            </a>
+
+            <!--
+            Navigation Links: Hidden on mobile (display: none),
+            shown on tablet/desktop via media query.
+            Each link uses an anchor (#) to scroll to that section.
+            -->
+            <nav aria-label="Primary navigation">
+                <ul class="nav__links">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+
+            <!-- CTA Button: Scrolls down to the final CTA section -->
+            <a href="#cta-final" class="nav__cta">
+                Join Waitlist
+                <span aria-hidden="true">→</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ============================================================
+    MAIN CONTENT
+    Wrapping all sections in <main> for semantic HTML5 structure
+    ============================================================ -->
+    <main>
+
+        <!-- ============================================================
+        HERO SECTION - 100vh minimum height
+        The most important section. Contains the headline, subtext,
+        email form, and floating decorative shapes.
+        ============================================================ -->
+        <section class="hero" aria-labelledby="hero-title">
+            <!--
+            Floating decorative shapes - these are purely visual.
+            They use CSS animations to float gently, adding depth.
+            Inspired by kente cloth diamond patterns (rotated squares).
+            -->
+            <div class="floating-shape floating-shape--diamond floating-shape--1" aria-hidden="true"></div>
+            <div class="floating-shape floating-shape--circle floating-shape--2" aria-hidden="true"></div>
+            <div class="floating-shape floating-shape--diamond floating-shape--3" aria-hidden="true"></div>
+            <div class="floating-shape floating-shape--circle floating-shape--4" aria-hidden="true"></div>
+            <div class="floating-shape floating-shape--diamond floating-shape--5" aria-hidden="true"></div>
+            <div class="floating-shape floating-shape--circle floating-shape--6" aria-hidden="true"></div>
+
+            <div class="container">
+                <!-- Badge pill: "Early Access" indicator -->
+                <div class="hero__badge">
+                    <span class="hero__badge-dot" aria-hidden="true"></span>
+                    Early Access — Limited Spots Available
+                </div>
+
+                <!-- Main headline with orange highlight -->
+                <h1 class="hero__title" id="hero-title">
+                    The Smarter Way to<br>
+                    <span class="hero__title-highlight">Grow Your Business</span><br>
+                    in Ghana
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="hero__subtitle">
+                    Akrofy brings modern digital tools to Ghanaian entrepreneurs.
+                    Manage payments, customers, and operations — all in one
+                    beautifully simple platform built for you.
+                </p>
+
+                <!--
+                Waitlist Form: In a real project, the action attribute would
+                point to a form service (like Formspree, Netlify Forms, etc.)
+                or your own backend endpoint. Here we use "#" as placeholder.
+                -->
+                <form class="hero__form" action="#" method="POST" aria-label="Waitlist signup form">
+                    <label for="hero-email" class="sr-only">Email address</label>
+                    <input
+                    type="email"
+                    id="hero-email"
+                    class="hero__input"
+                    placeholder="Enter your email address"
+                    required
+                    aria-required="true"
+                    >
+                    <button type="submit" class="hero__button">
+                        Get Early Access
+                    </button>
+                </form>
+
+                <!-- Privacy reassurance -->
+                <p class="hero__privacy-note">
+                    🔒 No spam, ever. We'll notify you when we launch.
+                </p>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        TRUSTED BY / SOCIAL PROOF
+        Shows recognizable Ghanaian brand names to build credibility.
+        These are fictional but inspired by real Ghanaian tech companies.
+        ============================================================ -->
+        <section class="trusted" aria-label="Trusted by Ghanaian businesses">
+            <div class="container">
+                <p class="trusted__label">Trusted by forward-thinking Ghanaian businesses</p>
+                <div class="trusted__logos">
+                    <span class="trusted__logo trusted__logo--bold">AfroPay</span>
+                    <span class="trusted__logo">GhanaTrade</span>
+                    <span class="trusted__logo trusted__logo--accent">KumasiTech</span>
+                    <span class="trusted__logo trusted__logo--dark">AccelDigital</span>
+                    <span class="trusted__logo">VoltaVentures</span>
+                    <span class="trusted__logo trusted__logo--bold">TamaleHub</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        FEATURES SECTION
+        Highlights the product's main benefits using a card grid.
+        Each card has hover animations for interactivity.
+        ============================================================ -->
+        <section class="features" id="features" aria-labelledby="features-title">
+            <div class="container">
+                <!-- Section header -->
+                <div class="section-header">
+                    <span class="section-header__label">Why Akrofy</span>
+                    <h2 class="section-header__title" id="features-title">
+                        Everything you need to thrive
+                    </h2>
+                    <p class="section-header__subtitle">
+                        Purpose-built for the Ghanaian market with tools that
+                        make running your business effortless.
+                    </p>
+                </div>
+
+                <!-- Feature cards grid -->
+                <div class="features__grid">
+                    <!-- Feature 1 -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">💳</div>
+                        <h3 class="feature-card__title">Seamless Payments</h3>
+                        <p class="feature-card__description">
+                            Accept mobile money, bank transfers, and card payments
+                            — all integrated smoothly into one dashboard.
+                        </p>
+                    </article>
+
+                    <!-- Feature 2 -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">📊</div>
+                        <h3 class="feature-card__title">Smart Analytics</h3>
+                        <p class="feature-card__description">
+                            Get real-time insights into your sales, customers, and
+                            growth trends with beautiful, easy-to-read reports.
+                        </p>
+                    </article>
+
+                    <!-- Feature 3 -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">👥</div>
+                        <h3 class="feature-card__title">Customer Management</h3>
+                        <p class="feature-card__description">
+                            Keep track of every customer interaction, build loyalty,
+                            and send targeted offers that convert.
+                        </p>
+                    </article>
+
+                    <!-- Feature 4 -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">🔒</div>
+                        <h3 class="feature-card__title">Bank-Grade Security</h3>
+                        <p class="feature-card__description">
+                            Your data is encrypted and protected with the same
+                            security standards used by leading financial institutions.
+                        </p>
+                    </article>
+
+                    <!-- Feature 5 -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">📱</div>
+                        <h3 class="feature-card__title">Mobile-First Design</h3>
+                        <p class="feature-card__description">
+                            Manage your entire business from your phone. Optimized
+                            for the devices Ghanaians use every day.
+                        </p>
+                    </article>
+
+                    <!-- Feature 6 -->
+                    <article class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">⚡</div>
+                        <h3 class="feature-card__title">Lightning Fast</h3>
+                        <p class="feature-card__description">
+                            Built on modern infrastructure ensuring your dashboard
+                            loads instantly, even on slower connections.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        HOW IT WORKS SECTION
+        Three simple steps explaining the onboarding process.
+        Uses numbered circles and staggered animations.
+        ============================================================ -->
+        <section class="how-it-works" id="how-it-works" aria-labelledby="how-title">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-header__label">Get Started</span>
+                    <h2 class="section-header__title" id="how-title">
+                        How it works
+                    </h2>
+                    <p class="section-header__subtitle">
+                        Three simple steps to transform the way you run your business.
+                    </p>
+                </div>
+
+                <!-- Steps list -->
+                <div class="steps">
+                    <!-- Step 1 -->
+                    <div class="step">
+                        <div class="step__number" aria-hidden="true">1</div>
+                        <div class="step__content">
+                            <h3>Join the Waitlist</h3>
+                            <p>
+                                Enter your email to secure your spot. Early members
+                                get exclusive perks and priority onboarding.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="step">
+                        <div class="step__number" aria-hidden="true">2</div>
+                        <div class="step__content">
+                            <h3>Set Up Your Account</h3>
+                            <p>
+                                Once invited, create your profile in under 5 minutes.
+                                Connect your payment methods and customize your dashboard.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="step">
+                        <div class="step__number" aria-hidden="true">3</div>
+                        <div class="step__content">
+                            <h3>Grow &amp; Thrive</h3>
+                            <p>
+                                Start accepting payments, tracking customers, and
+                                watching your business grow with powerful insights.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        BENEFITS SECTION
+        Highlights key advantages with checkmark indicators.
+        Cards slide slightly on hover for a polished feel.
+        ============================================================ -->
+        <section class="benefits" aria-labelledby="benefits-title">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-header__label">Benefits</span>
+                    <h2 class="section-header__title" id="benefits-title">
+                        Built for Ghanaian businesses
+                    </h2>
+                    <p class="section-header__subtitle">
+                        Every feature is designed with the unique needs of
+                        Ghana's vibrant market in mind.
+                    </p>
+                </div>
+
+                <!-- Benefits grid -->
+                <div class="benefits__grid">
+                    <!-- Benefit 1 -->
+                    <div class="benefit-card">
+                        <div class="benefit-card__check" aria-hidden="true">✓</div>
+                        <div class="benefit-card__text">
+                            <h3>Mobile Money Ready</h3>
+                            <p>Integrated with major mobile money providers across Ghana for seamless transactions.</p>
+                        </div>
+                    </div>
+
+                    <!-- Benefit 2 -->
+                    <div class="benefit-card">
+                        <div class="benefit-card__check" aria-hidden="true">✓</div>
+                        <div class="benefit-card__text">
+                            <h3>Offline-Ready Mode</h3>
+                            <p>Keep working even when your internet is patchy. Data syncs automatically when you reconnect.</p>
+                        </div>
+                    </div>
+
+                    <!-- Benefit 3 -->
+                    <div class="benefit-card">
+                        <div class="benefit-card__check" aria-hidden="true">✓</div>
+                        <div class="benefit-card__text">
+                            <h3>Affordable Pricing</h3>
+                            <p>Pricing designed for Ghanaian entrepreneurs. No hidden fees, no surprises — just value.</p>
+                        </div>
+                    </div>
+
+                    <!-- Benefit 4 -->
+                    <div class="benefit-card">
+                        <div class="benefit-card__check" aria-hidden="true">✓</div>
+                        <div class="benefit-card__text">
+                            <h3>Local Support Team</h3>
+                            <p>Get help from a support team that understands the Ghanaian business landscape.</p>
+                        </div>
+                    </div>
+
+                    <!-- Benefit 5 -->
+                    <div class="benefit-card">
+                        <div class="benefit-card__check" aria-hidden="true">✓</div>
+                        <div class="benefit-card__text">
+                            <h3>Multi-Language Ready</h3>
+                            <p>Interface available in English with plans for Twi, Ga, Ewe, and Hausa support.</p>
+                        </div>
+                    </div>
+
+                    <!-- Benefit 6 -->
+                    <div class="benefit-card">
+                        <div class="benefit-card__check" aria-hidden="true">✓</div>
+                        <div class="benefit-card__text">
+                            <h3>Regular Updates</h3>
+                            <p>We continuously improve based on feedback from our Ghanaian user community.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        TESTIMONIALS SECTION
+        Social proof from early users. Cards have decorative
+        quote marks and subtle hover lift animations.
+        ============================================================ -->
+        <section class="testimonials" id="testimonials" aria-labelledby="testimonials-title">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-header__label">Testimonials</span>
+                    <h2 class="section-header__title" id="testimonials-title">
+                        What early users are saying
+                    </h2>
+                    <p class="section-header__subtitle">
+                        Hear from the Ghanaian entrepreneurs who got early access to Akrofy.
+                    </p>
+                </div>
+
+                <!-- Testimonials grid -->
+                <div class="testimonials__grid">
+                    <!-- Testimonial 1 -->
+                    <article class="testimonial-card">
+                        <p class="testimonial-card__quote">
+                            "Akrofy has completely changed how I manage my shop in Osu.
+                            The mobile money integration alone saves me hours every week.
+                            This is exactly what we needed."
+                        </p>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar" aria-hidden="true">AK</div>
+                            <div>
+                                <div class="testimonial-card__name">Abena Kumi</div>
+                                <div class="testimonial-card__role">Boutique Owner, Accra</div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Testimonial 2 -->
+                    <article class="testimonial-card">
+                        <p class="testimonial-card__quote">
+                            "As a small business owner in Kumasi, I needed something
+                            simple but powerful. Akrofy gives me insights I never
+                            had before. The analytics are a game-changer."
+                        </p>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar testimonial-card__avatar--2" aria-hidden="true">EO</div>
+                            <div>
+                                <div class="testimonial-card__name">Emmanuel Osei</div>
+                                <div class="testimonial-card__role">Restaurant Owner, Kumasi</div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Testimonial 3 -->
+                    <article class="testimonial-card">
+                        <p class="testimonial-card__quote">
+                            "Finally, a platform that understands the Ghanaian market!
+                            The offline mode is brilliant for when the network acts up.
+                            I can't recommend Akrofy enough."
+                        </p>
+                        <div class="testimonial-card__author">
+                            <div class="testimonial-card__avatar testimonial-card__avatar--3" aria-hidden="true">SA</div>
+                            <div>
+                                <div class="testimonial-card__name">Sefakor Addo</div>
+                                <div class="testimonial-card__role">Freelancer, Tema</div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        FAQ SECTION
+        Uses native <details> and <summary> elements ONLY.
+        No JavaScript! The browser handles the open/close toggle.
+        We use CSS to style the arrow rotation when opened.
+        ============================================================ -->
+        <section class="faq" id="faq" aria-labelledby="faq-title">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-header__label">FAQ</span>
+                    <h2 class="section-header__title" id="faq-title">
+                        Frequently asked questions
+                    </h2>
+                    <p class="section-header__subtitle">
+                        Everything you need to know about Akrofy.
+                    </p>
+                </div>
+
+                <!-- FAQ list using details/summary -->
+                <div class="faq__list">
+                    <!-- FAQ Item 1 -->
+                    <details class="faq__item">
+                        <summary class="faq__summary">
+                            What is Akrofy and who is it for?
+                            <span class="faq__arrow" aria-hidden="true">▼</span>
+                        </summary>
+                        <div class="faq__content">
+                            <p>
+                                Akrofy is a modern digital platform built specifically for
+                                Ghanaian small and medium businesses. It helps you manage
+                                payments, track customers, and gain business insights — all
+                                from one easy-to-use dashboard. Whether you run a shop,
+                                restaurant, or service business, Akrofy is designed for you.
+                            </p>
+                        </div>
+                    </details>
+
+                    <!-- FAQ Item 2 -->
+                    <details class="faq__item">
+                        <summary class="faq__summary">
+                            How much does Akrofy cost?
+                            <span class="faq__arrow" aria-hidden="true">▼</span>
+                        </summary>
+                        <div class="faq__content">
+                            <p>
+                                We're committed to affordable pricing for the Ghanaian market.
+                                Early access members will receive special discounted rates.
+                                We'll announce full pricing details closer to our public launch.
+                                Rest assured — there will be a generous free tier to get you started.
+                            </p>
+                        </div>
+                    </details>
+
+                    <!-- FAQ Item 3 -->
+                    <details class="faq__item">
+                        <summary class="faq__summary">
+                            Which mobile money providers do you support?
+                            <span class="faq__arrow" aria-hidden="true">▼</span>
+                        </summary>
+                        <div class="faq__content">
+                            <p>
+                                At launch, Akrofy will integrate with all major Ghanaian
+                                mobile money providers including MTN Mobile Money, Vodafone
+                                Cash, and AirtelTigo Money. We're working to ensure seamless
+                                transactions across all networks.
+                            </p>
+                        </div>
+                    </details>
+
+                    <!-- FAQ Item 4 -->
+                    <details class="faq__item">
+                        <summary class="faq__summary">
+                            Is my data secure with Akrofy?
+                            <span class="faq__arrow" aria-hidden="true">▼</span>
+                        </summary>
+                        <div class="faq__content">
+                            <p>
+                                Absolutely. Security is our top priority. We use bank-grade
+                                encryption (AES-256), secure servers, and regular security
+                                audits to protect your data. We comply with Ghana's Data
+                                Protection Act and international security standards.
+                            </p>
+                        </div>
+                    </details>
+
+                    <!-- FAQ Item 5 -->
+                    <details class="faq__item">
+                        <summary class="faq__summary">
+                            When will Akrofy officially launch?
+                            <span class="faq__arrow" aria-hidden="true">▼</span>
+                        </summary>
+                        <div class="faq__content">
+                            <p>
+                                We're currently in the final stages of development and plan
+                                to launch in the coming months. Join the waitlist to be the
+                                first to know — early members get priority access and
+                                exclusive perks!
+                            </p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        FINAL CTA SECTION
+        Bold, attention-grabbing section with animated gradient
+        background. The last chance to convert visitors.
+        ============================================================ -->
+        <section class="cta-final" id="cta-final" aria-labelledby="cta-final-title">
+            <div class="container">
+                <h2 class="cta-final__title" id="cta-final-title">
+                    Ready to transform your business?
+                </h2>
+                <p class="cta-final__subtitle">
+                    Join hundreds of Ghanaian entrepreneurs getting early access to Akrofy.
+                    Be the first to experience the future of business management.
+                </p>
+
+                <!-- Final waitlist form -->
+                <form class="cta-final__form" action="#" method="POST" aria-label="Final waitlist signup form">
+                    <label for="cta-email" class="sr-only">Email address</label>
+                    <input
+                    type="email"
+                    id="cta-email"
+                    class="cta-final__input"
+                    placeholder="Enter your email address"
+                    required
+                    aria-required="true"
+                    >
+                    <button type="submit" class="cta-final__button">
+                        Join the Waitlist
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================================
+    FOOTER
+    Contains brand info, useful links, and copyright notice.
+    Dark background creates visual closure for the page.
+    ============================================================ -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <!-- Footer grid: brand + link columns -->
+            <div class="footer__grid">
+                <!-- Brand column -->
+                <div>
+                    <div class="footer__brand">Akrofy</div>
+                    <p class="footer__description">
+                        The modern digital platform empowering Ghanaian
+                        businesses to grow, manage, and thrive.
+                    </p>
+                </div>
+
+                <!-- Links column 1 -->
+                <div class="footer__column">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#cta-final">Join Waitlist</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links column 2 -->
+                <div class="footer__column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright bar -->
+            <div class="footer__bottom">
+                <p>&copy; 2026 <span>Akrofy</span>. Built with ❤️ in Ghana. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!--
+    ╔══════════════════════════════════════════════════════════════╗
+    ║  END OF AKROFY LANDING PAGE                                ║
+    ║  Key Learning Points:                                      ║
+    ║  - CSS custom properties for consistent theming            ║
+    ║  - Mobile-first responsive design with media queries       ║
+    ║  - CSS Grid & Flexbox for layouts                          ║
+    ║  - @keyframes for pure CSS animations                      ║
+    ║  - <details>/<summary> for JS-free interactive FAQ         ║
+    ║  - Semantic HTML5 for accessibility & SEO                  ║
+    ║  - backdrop-filter for glass morphism                      ║
+    ║  - clamp() for responsive typography                       ║
+    ║  - prefers-reduced-motion for accessibility                ║
+    ╚══════════════════════════════════════════════════════════════╝
+    -->
+</body>
+</html>
